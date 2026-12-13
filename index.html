@@ -206,6 +206,10 @@ input.box,select.box{background:var(--sf2);border:1px solid var(--bd);border-rad
 .rx .r .lb{font-size:12px;color:var(--mut);flex:none}
 .rx .sel2{max-width:none}
 .ulink{border:0;background:none;color:var(--mut);font:12px inherit;font-family:inherit;padding:6px 0 0;text-align:left}
+#ttl{flex:none;text-align:center;font:700 12.5px/20px inherit;font-family:inherit;color:var(--mut);letter-spacing:.3px;height:20px;background:var(--sf);border-bottom:1px solid var(--bd)}
+.gn{color:var(--mut);font-size:11.5px}
+.rx .in.dtin{flex:0 0 128px;text-align:left;padding:0 6px;font-size:15px}
+.hintx{font-size:11.5px;color:var(--mut);padding:3px 2px 0}
 /* ---- gọn: giảm chiều cao toàn bộ ---- */
 nav button{height:44px;font-size:10.5px;gap:1px}nav button svg{width:20px;height:20px}
 .btn{height:34px;font-size:14px;padding:0 14px;border-radius:8px}.btn.sm{height:28px;font-size:12.5px;padding:0 10px}
@@ -245,10 +249,20 @@ nav button{height:44px;font-size:10.5px;gap:1px}nav button svg{width:20px;height
 .pad{padding:6px 10px}.card{margin-bottom:7px}
 .leg{padding:0 10px 3px;font-size:11px}
 .sbar{padding:6px 10px}
+/* gọn thêm */
+.srow .bd{min-height:28px;padding:2px 10px 2px 7px}
+.dh{padding:2px 10px 0}
+.rr{min-height:27px;padding-top:1px;padding-bottom:1px}.b{height:22px;font-size:12px;padding:0 8px}
+.rh{min-height:24px}.rh .tg{height:22px}
+.so-h{padding:2px 8px;min-height:32px}.qb{height:26px;width:32px}.seg button{height:26px}.chip{height:26px}.mon button{height:26px}
+.ed{gap:4px}.ed .amtw,.ed .dt,.ed .sel,.ed .nt{height:32px}.ed .amt{height:30px;line-height:30px}.ed .ok,.ed .x{height:32px}
+.edrow{padding:4px 8px 5px 7px}
+.tr{min-height:34px}.tr .hd{height:32px}.tr .nm{height:30px}.blk{margin-bottom:5px}
 </style>
 </head>
 <body>
 <div id="app">
+  <header id="ttl">Chi tiêu gia đình</header>
   <main>
     <section class="tab" id="t-ghi"><div id="recon"></div><div class="so-h" id="soh"></div><div id="sof" hidden></div><div class="scroll" id="sol"></div></section>
     <section class="tab" id="t-bc"><div class="scroll" id="bc"></div></section>
@@ -286,13 +300,13 @@ const S = {
 };
 
 /* ---------- tiện ích ---------- */
-const r1 = x => Math.round(x * 10) / 10, r2 = x => Math.round(x * 100) / 100;
-const nf1 = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 1 });
-const nfd = new Intl.NumberFormat('vi-VN');
+const r1 = x => Math.round(x * 1000) / 1000, r2 = x => Math.round(x * 100) / 100;
+const nf1 = new Intl.NumberFormat('en-US', { maximumFractionDigits: 3 });
+const nfd = new Intl.NumberFormat('en-US');
 const fmt = n => nf1.format(n);
 const dong = n => nfd.format(Math.round(n * 1000)) + 'đ';
 const num = s => { const n = parseFloat(String(s).replace(/\./g, '').replace(',', '.')); return n; };
-const numRaw = s => parseFloat(String(s).replace(',', '.'));
+const numRaw = s => { s = String(s).trim().replace(/\s/g, ''); if (s.indexOf('.') >= 0 || /^-?\d{1,3}(,\d{3})+$/.test(s)) s = s.replace(/,/g, ''); else s = s.replace(',', '.'); return parseFloat(s); };
 const nid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const today = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
 const dmy = d => d.slice(8) + '/' + d.slice(5, 7);
@@ -325,7 +339,8 @@ const uname = id => ((S.D.users.find(u => u.id === id)) || {}).ten || '?';
 const others = () => S.D.users.filter(u => u.id !== me().id && u.trang_thai === 'hoat_dong');
 const accById = id => S.D.tk.find(a => a.id === id);
 const dmById = id => S.D.dm.find(d => d.id === id);
-const accName = a => a ? a.ten : '?';
+const grpName = a => { const m = a && a.parent_id && accById(a.parent_id); return m ? m.ten : ''; };
+const accName = a => { if (!a) return '?'; const dup = S.D.tk.some(x => x.id !== a.id && x.parent_id && x.ten.trim().toLowerCase() === a.ten.trim().toLowerCase()); return dup ? grpName(a) + ' › ' + a.ten : a.ten; };
 function catLabel(id) { const d = dmById(id); if (!d) return '?'; const p = d.parent_id && dmById(d.parent_id); return p ? p.ten + ' › ' + d.ten : d.ten; }
 const tt = r => (r.thu_tu === null || r.thu_tu === undefined) ? 1e6 : r.thu_tu;
 const byTT = (a, b) => tt(a) - tt(b);
@@ -458,7 +473,7 @@ function toast(msg, actions, cls, ms) {
 }
 const fr = (label, ctl) => el('label', { class: 'fr' }, el('span', null, label), ctl);
 function accOptions(list, sel) {
-  return list.map(a => el('option', { value: a.id, selected: a.id === sel }, a.ten + (a.tien_te === 'USD' ? ' (USD)' : '')));
+  return list.map(a => el('option', { value: a.id, selected: a.id === sel }, accName(a) + (a.tien_te === 'USD' ? ' (USD)' : '')));
 }
 // chọn tài khoản, gom theo nhóm chính
 function accSel(val, excl) {
@@ -571,6 +586,7 @@ function mkDraftRow() {
   const col = d.mode === 'chi' ? 'var(--chi)' : d.mode === 'thu' ? 'var(--thu)' : 'var(--ac)';
   const box = el('div', { class: 'edrow draft', style: '--bc:' + col });
   box.append(buildEditor({ mode: d.mode, v: d.v, submit: submitDraft, cancel: closeDraft, label: 'Lưu' }).root);
+  if (d.mode === 'chuyen' && others().length) box.append(el('div', { class: 'hintx' }, others()[0].ten + ' chuyển cho bạn? ' + others()[0].ten + ' ghi ⇄ → tên bạn trên máy của họ, bạn bấm Nhận ở khung Đối soát. Hoặc tự ghi một khoản Thu.'));
   return box;
 }
 async function submitDraft() {
@@ -619,6 +635,7 @@ function soRows() {
   const G = S.ghi, f = G.flt;
   return viewGd().filter(t => {
     if (t.trang_thai !== 'ok' || t.ngay.slice(0, 7) !== G.month) return false;
+    if (t.chuyen_id) { const c = S.D.cn.find(x => x.id === t.chuyen_id); if (c && c.trang_thai === 'da_huy') return false; } // chuyển bị hủy: ẩn cả hai dòng
     if (G.who === 'me' && t.nguoi_id !== me().id) return false;
     if (f.acc && t.tai_khoan_id !== f.acc && t.tai_khoan_den_id !== f.acc) return false;
     if (f.dm) { const d = dmById(t.danh_muc_id); if (!d || (d.id !== f.dm && d.parent_id !== f.dm)) return false; }
@@ -677,7 +694,7 @@ function openEdit(t) {
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   if (G.edit === t.id) { G.edit = null; G.ev = null; renderSo(true); return; }
   G.edit = t.id; G.draft = null; renderSoHead();
-  G.ev = { amt: String(t.so_tien_nguyen_te).replace('.', ','), ngay: t.ngay === today() ? '' : t.ngay, acc: t.tai_khoan_id, dm: t.danh_muc_id, to: t.tai_khoan_den_id, note: t.ghi_chu || '', amt2: t.so_tien_den != null ? String(t.so_tien_den).replace('.', ',') : '' };
+  G.ev = { amt: String(t.so_tien_nguyen_te), ngay: t.ngay === today() ? '' : t.ngay, acc: t.tai_khoan_id, dm: t.danh_muc_id, to: t.tai_khoan_den_id, note: t.ghi_chu || '', amt2: t.so_tien_den != null ? String(t.so_tien_den) : '' };
   renderSo(true);
 }
 function mkEditRow(t) {
@@ -778,7 +795,7 @@ function reconRows() {
       mine.forEach(t => { if (t.loai === 'mo_dau') R.nat += tacDong(t, a.id); else { R.n++; R.mv += tacDong(t, a.id); } });
     }
     R.mv = rnd(a, R.mv); R.nat = rnd(a, R.nat + R.mv);
-    R.need = R.n > 0;
+    R.need = R.mv !== 0;
     return R;
   });
 }
@@ -838,15 +855,17 @@ function reconMatch(R) {
 }
 function openRecon(R) {
   const usd = R.a.tien_te === 'USD';
-  RC.ed = { id: R.a.id, val: '', rate: usd ? String(usdRate() || R.rate || '').replace('.', ',') : '', dm: null, k: null };
+  RC.ed = { id: R.a.id, ngay: '', val: '', rate: usd ? String(usdRate() || R.rate || '') : '', dm: null, k: null };
   renderRecon(true);
-  const i = $('#recon .rx .in'); if (i) i.focus();
+  const i = $('#recon .rx .in:not(.dtin)'); if (i) i.focus();
 }
 function reconEdit(R) {
   const a = R.a, usd = a.tien_te === 'USD', E = RC.ed;
   const box = el('div', { class: 'rx', style: '--bc:' + accColor(a) });
   const inp = el('input', { class: 'in', inputmode: 'decimal', autocomplete: 'off', enterkeyhint: 'done', placeholder: R.first ? 'Số dư hiện có' : 'Số dư thực tế', value: E.val, 'aria-label': 'Số dư thực tế ' + a.ten });
   const rate = usd ? el('input', { class: 'in rt', inputmode: 'decimal', autocomplete: 'off', placeholder: 'Tỷ giá', value: E.rate, 'aria-label': 'Tỷ giá USD' }) : null;
+  const dtI = R.first ? el('input', { class: 'in dtin', type: 'date', max: today(), value: E.ngay || today(), 'aria-label': 'Ngày của số dư ban đầu' }) : null;
+  if (dtI) dtI.addEventListener('change', () => { E.ngay = dtI.value && dtI.value !== today() ? dtI.value : ''; paint(); });
   const info = el('div', { class: 'rinf' }), selw = el('div', { class: 'r' });
   const go = el('button', { class: 'b go keep', type: 'button', 'aria-label': 'Xác nhận', onclick: submit }, '✓');
   const no = el('button', { class: 'b keep', type: 'button', 'aria-label': 'Đóng', onclick: () => { RC.ed = null; renderRecon(true); } }, '✕');
@@ -855,7 +874,7 @@ function reconEdit(R) {
     const c = calcRec(R, E);
     if (!c || c.bad) { info.textContent = c && c.bad ? 'Nhập tỷ giá USD.' : ''; info.className = 'rinf'; clear(selw); sel = null; return; }
     const parts = [];
-    if (R.first) parts.push('Số dư ban đầu ' + fmt(numRaw(E.val)) + (usd ? '$' : '') + '.');
+    if (R.first) parts.push('Số dư cuối ngày ' + dmy(E.ngay || today()) + ' = ' + fmt(numRaw(E.val)) + (usd ? '$' : '') + '. Giao dịch sau ngày đó tự cộng vào.');
     else {
       parts.push(c.rest === 0 && c.fx === 0 ? 'Khớp.' : 'Lệch ' + signed(c.rest) + 'k');
       if (c.fx) parts.push('Tỷ giá ' + signed(c.fx) + 'k → định giá lại.');
@@ -868,20 +887,20 @@ function reconEdit(R) {
   async function submit() {
     const c = calcRec(R, E); if (!c) return toast('Nhập số dư.', null, 'er', 2000); if (c.bad) return toast('Nhập tỷ giá USD.', null, 'er', 2000);
     go.textContent = '…';
-    await reconCall(R, { id: nid('d'), ngay: today(), tai_khoan_id: a.id, so_du: numRaw(E.val), ty_gia: usd ? numRaw(E.rate) : undefined, danh_muc_id: c.rest !== 0 && sel ? sel.value : undefined }, c.rest);
+    await reconCall(R, { id: nid('d'), ngay: R.first ? (E.ngay || today()) : today(), tai_khoan_id: a.id, so_du: numRaw(E.val), ty_gia: usd ? numRaw(E.rate) : undefined, danh_muc_id: c.rest !== 0 && sel ? sel.value : undefined }, c.rest);
   }
   inp.addEventListener('input', () => { E.val = inp.value; paint(); });
   inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); submit(); } });
   if (rate) rate.addEventListener('input', () => { E.rate = rate.value; paint(); });
-  const top = el('div', { class: 'r' }, el('div', { class: 'l' }, el('b', null, a.ten + (a.phia === 'no' ? ' (nợ)' : '')), ' ', el('span', { class: 'k' }, R.first ? 'chưa có số dư ban đầu' : 'kỳ vọng ' + dsp(R, R.nat))), no);
-  box.append(top, el('div', { class: 'r' }, inp, rate, go), info, selw);
+  const top = el('div', { class: 'r' }, el('div', { class: 'l' }, el('span', { class: 'gn' }, grpName(a) + ' › '), el('b', null, a.ten + (a.phia === 'no' ? ' (nợ)' : '')), ' ', el('span', { class: 'k' }, R.first ? 'số dư ban đầu' : 'kỳ vọng ' + dsp(R, R.nat) + (R.b ? ' · từ ' + dmy(R.b.ngay_chot) : ''))), no);
+  box.append(top, el('div', { class: 'r' }, dtI, inp, rate, go), info, selw);
   if (R.b && R.b.doi_soat_id) box.append(el('button', { class: 'ulink keep', type: 'button', onclick: async () => { if (confirm('Hoàn tác lần đối soát ' + a.ten + ' ngày ' + dmy(R.b.ngay_chot) + '?')) { RC.ed = null; await undoRecon(R.b.doi_soat_id); renderRecon(true); } } }, '↶ Hoàn tác lần đối soát ' + dmy(R.b.ngay_chot)));
   paint();
   return box;
 }
 function reconRowEl(R) {
   const a = R.a;
-  const l = el('div', { class: 'l', onclick: () => openRecon(R) }, el('b', null, a.ten + (a.phia === 'no' ? ' (nợ)' : '')), ' ',
+  const l = el('div', { class: 'l', onclick: () => openRecon(R) }, el('span', { class: 'gn' }, grpName(a) + ' › '), el('b', null, a.ten + (a.phia === 'no' ? ' (nợ)' : '')), ' ',
     R.first ? el('span', { class: 'k' }, 'chưa có số dư ban đầu')
       : [el('span', { class: 'k' }, 'kỳ vọng ' + dsp(R, R.nat)), R.need ? el('span', { class: 'dl ' + ((a.phia === 'no' ? -R.mv : R.mv) < 0 ? 'neg' : 'pos') }, ' ' + signed(a.phia === 'no' ? -R.mv : R.mv)) : null]);
   return el('div', { class: 'rr', style: '--bc:' + accColor(a) }, l,
@@ -1195,7 +1214,7 @@ function renderTk(force, focusKey) {
 
 function myLink() { return location.origin + location.pathname + '#k=' + S.key; }
 function tkOther(pad) {
-  const rate = el('input', { class: 'box', inputmode: 'decimal', value: String(usdRate() || '').replace('.', ','), placeholder: 'kVND / 1 USD' });
+  const rate = el('input', { class: 'box', inputmode: 'decimal', value: String(usdRate() || ''), placeholder: 'kVND / 1 USD' });
   const ten = el('input', { class: 'box', value: me().ten, maxlength: 30 });
   pad.append(el('div', { class: 'card', style: 'padding:4px 12px 12px' },
     fr('Tên tôi', ten), el('div', { class: 'acts', style: 'margin-top:8px' }, el('button', { class: 'btn sm', onclick: async () => { const r = await online(async () => { const d = await api('user.rename', { ten: ten.value }); applyPatch(d.patch); return d; }); if (r) { renderAll(true); toast('Đã lưu tên.'); } } }, 'Lưu tên')),
@@ -1254,7 +1273,7 @@ async function init() {
   if (!S.key) { showAuth(); return; }
   if (!CFG.api) { showAuth('Chưa cấu hình địa chỉ máy chủ. Mở file config.js và dán địa chỉ Apps Script (.../exec).'); return; }
   const cache = LS.get('ctgd_boot', null);
-  if (cache && cache.me && cache.users && cache.dm && cache.dm.every(d => 'mau' in d || d.parent_id !== undefined) && cache.ver === '2.1') { cache.dung = cache.dung || { tk: [], dm: [] }; S.D = cache; S.ghi.month = cache.today.slice(0, 7); S.bc.month = S.ghi.month; showApp(); }
+  if (cache && cache.me && cache.users && cache.dm && cache.dm.every(d => 'mau' in d || d.parent_id !== undefined) && cache.ver === '2.2') { cache.dung = cache.dung || { tk: [], dm: [] }; S.D = cache; S.ghi.month = cache.today.slice(0, 7); S.bc.month = S.ghi.month; showApp(); }
   const ok = await reloadBoot(!!S.D);
   if (ok) { if (!S.ready) showApp(); flush(); }
   else if (!S.ready && S.auth) { clear($('#load')).append(el('h2', null, 'Không kết nối được'), el('div', null, 'Kiểm tra mạng rồi thử lại.'), el('button', { class: 'btn', onclick: () => location.reload() }, 'Thử lại')); }
