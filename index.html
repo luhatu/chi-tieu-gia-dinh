@@ -175,6 +175,45 @@ input.box,select.box{background:var(--sf2);border:1px solid var(--bd);border-rad
 .addmain input{height:40px;font-size:16px}
 .leg{display:flex;gap:10px;flex-wrap:wrap;padding:0 12px 4px;font-size:11.5px;color:var(--mut)}
 .leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:0}
+/* ---- gọn: giảm chiều cao toàn bộ ---- */
+nav button{height:44px;font-size:10.5px;gap:1px}nav button svg{width:20px;height:20px}
+.btn{height:34px;font-size:14px;padding:0 14px;border-radius:8px}.btn.sm{height:28px;font-size:12.5px;padding:0 10px}
+.chip{height:28px;font-size:13px;padding:0 10px}
+.seg button{height:28px;font-size:12.5px;padding:0 11px}.seg{border-radius:15px}
+.mon{font-size:13px}.mon button{height:28px;width:24px;font-size:18px}
+#entry{padding:3px 8px 6px}
+.top{min-height:28px;font-size:12px;gap:6px}
+.ed{gap:5px}.ed .r{gap:5px}
+.ed .amtw{flex:0 0 27%;height:36px;padding:0 8px;border-radius:8px;gap:3px}
+.ed .amt{font-size:18px;height:34px;line-height:34px}
+.ed .unit{font-size:12px}
+.ed .dt{height:36px;padding:0 7px;font-size:13px;border-radius:8px}
+.ed .sel{height:36px;font-size:13.5px;border-radius:8px;border-left-width:4px;padding:0 18px 0 7px;background-position:right 5px center;background-size:10px}
+.ed .nt{height:36px;font-size:14px;border-radius:8px;padding:0 9px}
+.ed .ok{width:46px;height:36px;border-radius:8px;font-size:19px}
+.ed .lb{font-size:11px;width:30px}
+.so-h{padding:3px 8px;gap:5px}
+#sof{padding:0 8px 4px}#sof select{height:30px;font-size:13px}
+.dh{padding:3px 10px 1px;font-size:11px}
+.srow .bd{min-height:34px;padding:3px 10px 3px 7px;gap:6px}
+.srow .l{display:flex;align-items:baseline;gap:5px;overflow:hidden;white-space:nowrap}
+.srow .t{font-size:14px;flex:none;max-width:60%}
+.srow .s{font-size:12px;flex:0 1 auto;min-width:0}
+.srow .s::before{content:"· "}
+.srow .v{font-size:14px}
+.edrow{padding:5px 8px 7px 7px}.edrow .acts{margin-top:5px}.edrow .acts .btn{height:32px}
+.lock{padding:5px 8px;margin:4px 0;font-size:12.5px}
+.fr{min-height:36px}.card h3{padding:6px 10px 2px}
+.ar{min-height:34px}.ar input{height:30px}
+.ln{padding:4px 10px}.ln select,.ln input{height:30px}
+.cr{padding:5px 10px}.lr{min-height:34px}
+.tkh{padding:4px 8px 2px}.blk{margin:0 8px 5px}
+.tr{min-height:38px}.tr .hd{height:36px;width:24px}.tr .nm{height:32px;font-size:15px}
+.tr .ib{height:28px;min-width:28px;font-size:14px}.tr .tp{height:24px;font-size:11px}.tr .dotb{height:30px;width:26px}
+.addmain{margin:0 8px;min-height:38px}.addmain input{height:34px;font-size:15px}
+.pad{padding:6px 10px}.card{margin-bottom:7px}
+.leg{padding:0 10px 3px;font-size:11px}
+.sbar{padding:6px 10px}
 </style>
 </head>
 <body>
@@ -421,6 +460,7 @@ function catSel(loai, val) {
   if (val && [...s.options].some(o => o.value === val)) s.value = val; else if (s.options[0]) s.value = s.options[0].value;
   return s;
 }
+const dateShort = d => d.slice(8) + '/' + d.slice(5, 7) + (d.slice(0, 4) === today().slice(0, 4) ? '' : '/' + d.slice(2, 4));
 const dateVN = d => Number(d.slice(8)) + ' tháng ' + Number(d.slice(5, 7)) + ', ' + d.slice(0, 4);
 const needAmt2 = (from, to) => { const a = accById(from), b = to && to.slice(0, 2) !== 'u:' ? accById(to) : null; return !!(a && b && a.tien_te !== b.tien_te); };
 
@@ -442,7 +482,7 @@ function buildEditor(o) {
     if (cat) cat.style.setProperty('--bc', catColor(v.dm));
     if (to) { const b = to.value.slice(0, 2) === 'u:' ? null : accById(to.value); to.style.setProperty('--bc', b ? accColor(b) : 'var(--ac)'); }
     if (amt2w) { amt2w.style.display = needAmt2(v.acc, v.to) ? '' : 'none'; const b = accById(v.to); amt2w.querySelector('.unit').textContent = b && b.tien_te === 'USD' ? 'USD' : 'k'; }
-    dtT.textContent = dateVN(v.ngay || today()); dt.classList.toggle('chg', !!v.ngay && v.ngay !== today());
+    dtT.textContent = dateShort(v.ngay || today()); dt.classList.toggle('chg', !!v.ngay && v.ngay !== today());
   };
   const ch = () => { paint(); o.onChange && o.onChange(); };
   amt.addEventListener('input', () => { v.amt = amt.value; ch(); });
@@ -453,7 +493,6 @@ function buildEditor(o) {
   acc = accSel(v.acc, mode === 'chuyen' ? undefined : undefined);
   v.acc = acc.value;
   acc.addEventListener('change', () => { v.acc = acc.value; if (mode === 'chuyen') fillTo(); ch(); });
-  root.append(el('div', { class: 'r' }, el('div', { class: 'amtw' }, amt, unit), dt));
   if (mode === 'chuyen') {
     to = el('select', { class: 'sel', 'aria-label': 'Đến' });
     fillTo = () => {
@@ -466,13 +505,14 @@ function buildEditor(o) {
     };
     fillTo();
     to.addEventListener('change', () => { v.to = to.value; ch(); });
-    amt2 = el('input', { class: 'amt', inputmode: 'decimal', placeholder: '0', autocomplete: 'off', value: v.amt2 || '', 'aria-label': 'Tiền nhận', style: 'font-size:22px;height:40px;line-height:40px', oninput: e => { v.amt2 = e.target.value; } });
-    amt2w = el('div', { class: 'r' }, el('span', { class: 'lb' }, 'Nhận'), el('div', { class: 'amtw', style: 'height:44px' }, amt2, el('span', { class: 'unit' }, 'k')));
-    root.append(el('div', { class: 'r' }, acc, el('span', { class: 'lb', style: 'width:auto' }, '→'), to), amt2w);
+    amt2 = el('input', { class: 'amt', inputmode: 'decimal', placeholder: '0', autocomplete: 'off', value: v.amt2 || '', 'aria-label': 'Tiền nhận', style: 'font-size:16px;height:34px;line-height:34px', oninput: e => { v.amt2 = e.target.value; } });
+    amt2w = el('div', { class: 'r' }, el('span', { class: 'lb' }, 'Nhận'), el('div', { class: 'amtw', style: 'flex:0 0 40%' }, amt2, el('span', { class: 'unit' }, 'k')));
+    [...to.options].forEach(o => { if (o.textContent.slice(0, 1) !== '→') o.textContent = '→ ' + o.textContent; });
+    root.append(el('div', { class: 'r' }, el('div', { class: 'amtw' }, amt, unit), dt, acc, to), amt2w);
   } else {
     cat = catSel(mode, v.dm); v.dm = cat.value;
     cat.addEventListener('change', () => { v.dm = cat.value; ch(); });
-    root.append(el('div', { class: 'r' }, acc, cat));
+    root.append(el('div', { class: 'r' }, el('div', { class: 'amtw' }, amt, unit), dt, acc, cat));
   }
   root.append(el('div', { class: 'r' }, note, ok));
   paint();
@@ -808,7 +848,7 @@ function renderSoat() {
     pad.append(card);
   }
   const first = P.tai_khoan.every(a => a.first);
-  if (first) pad.append(el('div', { class: 'warn' }, 'Lần đối soát đầu tiên: nhập số dư hiện có của từng tài khoản. Chưa có chênh lệch để gán.'));
+  if (first) pad.append(el('div', { class: 'warn' }, 'Lần đầu: đây là nơi nhập SỐ DƯ BAN ĐẦU. Gõ số dư hiện có của từng tài khoản (tài khoản bạn không dùng nhập 0) rồi bấm Chốt. Chưa có chênh lệch để gán.'));
   // bảng tài khoản
   const usdAcc = P.tai_khoan.some(a => a.tien_te === 'USD');
   const card = el('div', { class: 'card' });
@@ -1125,7 +1165,8 @@ function renderTk(force, focusKey) {
   const leg = kind === 'tk'
     ? el('div', { class: 'leg' }, LOAI_TEN.map((t, i) => el('span', null, el('i', { style: 'background:var(--t' + i + ')' }), t)), el('span', null, 'Chạm tên để sửa · bấm nhãn màu để đổi loại'))
     : el('div', { class: 'leg' }, el('span', null, 'Chạm tên để sửa · chạm chấm màu để đổi màu'));
-  box.append(el('div', { style: 'height:6px' }), leg, renderTree(kind, loai), el('div', { class: 'note', style: 'padding:0 14px 16px' }, 'Kéo ⠿ để sắp xếp. → thụt vào làm dòng con, ← đưa ra. Mục đã có giao dịch chỉ ẩn được, không xóa.' + (kind === 'tk' ? ' Tên tài khoản dùng chung; số dư tính riêng theo người ghi.' : '')));
+  const ob = kind === 'tk' ? el('div', { class: 'warn', style: 'margin:0 10px 6px;padding:5px 9px;font-size:12px;display:flex;gap:8px;align-items:center' }, el('span', { style: 'flex:1' }, 'Số dư ban đầu của từng tài khoản: nhập ở tab Soát (gõ số dư hiện có rồi Chốt).'), el('button', { class: 'chip fx', onclick: () => setTab('soat') }, 'Mở Soát ›')) : null;
+  box.append(el('div', { style: 'height:3px' }), ob, leg, renderTree(kind, loai), el('div', { class: 'note', style: 'padding:0 14px 16px' }, 'Kéo ⠿ để sắp xếp. → thụt vào làm dòng con, ← đưa ra. Mục đã có giao dịch chỉ ẩn được, không xóa.' + (kind === 'tk' ? ' Tên tài khoản dùng chung; số dư tính riêng theo người ghi.' : '')));
   box.scrollTop = keep;
   if (focusKey) { const i = focusKey === 'main' ? box.querySelector('.addin[data-k=main]') : box.querySelector('.blk[data-id="' + focusKey + '"] .addin'); if (i) i.focus(); }
 }
