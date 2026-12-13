@@ -206,7 +206,7 @@ input.box,select.box{background:var(--sf2);border:1px solid var(--bd);border-rad
 .rx .r .lb{font-size:12px;color:var(--mut);flex:none}
 .rx .sel2{max-width:none}
 .ulink{border:0;background:none;color:var(--mut);font:12px inherit;font-family:inherit;padding:6px 0 0;text-align:left}
-#ttl{flex:none;text-align:center;font:700 12.5px/20px inherit;font-family:inherit;color:var(--mut);letter-spacing:.3px;height:20px;background:var(--sf);border-bottom:1px solid var(--bd)}
+#ttl{flex:none;text-align:center;font:800 17px/32px inherit;font-family:inherit;color:#fff;letter-spacing:.6px;height:32px;background:linear-gradient(90deg,var(--ac),#2a9d8f);text-shadow:0 1px 2px rgba(0,0,0,.25)}
 .gn{color:var(--mut);font-size:11.5px}
 .rx .in.dtin{flex:0 0 128px;text-align:left;padding:0 6px;font-size:15px}
 .hintx{font-size:11.5px;color:var(--mut);padding:3px 2px 0}
@@ -253,18 +253,49 @@ nav button{height:44px;font-size:10.5px;gap:1px}nav button svg{width:20px;height
 .srow .bd{min-height:28px;padding:2px 10px 2px 7px}
 .dh{padding:2px 10px 0}
 .rr{min-height:27px;padding-top:1px;padding-bottom:1px}.b{height:22px;font-size:12px;padding:0 8px}
-.rh{min-height:24px}.rh .tg{height:22px}
+.rh{min-height:28px}.rh .tg{height:22px}
 .so-h{padding:2px 8px;min-height:32px}.qb{height:26px;width:32px}.seg button{height:26px}.chip{height:26px}.mon button{height:26px}
 .ed{gap:4px}.ed .amtw,.ed .dt,.ed .sel,.ed .nt{height:32px}.ed .amt{height:30px;line-height:30px}.ed .ok,.ed .x{height:32px}
 .edrow{padding:4px 8px 5px 7px}
 .tr{min-height:34px}.tr .hd{height:32px}.tr .nm{height:30px}.blk{margin-bottom:5px}
+/* ---- 2.3: bảng Chốt số dư, Sổ dạng bảng, thanh chia ---- */
+#recon{max-height:none;flex:none;overflow-y:auto;overscroll-behavior:contain;background:var(--sf)}
+#split{flex:none;height:16px;background:var(--bg);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);cursor:row-resize;touch-action:none;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none}
+#split i{width:48px;height:5px;border-radius:3px;background:var(--mut);opacity:.55}
+.rh .cnt{font-size:12px;font-weight:700}.rh .cnt.bad{color:var(--chi)}.rh .cnt.good{color:var(--thu)}.rh .sp{flex:1}
+.csh,.csr,.sh{display:grid;grid-template-columns:44px minmax(0,1fr) 74px 44px 62px;gap:3px;align-items:center;padding:0 6px 0 6px}
+.csh{font-size:11px;color:var(--mut);font-weight:600;min-height:20px;border-top:1px solid var(--bd);position:sticky;top:30px;background:var(--sf);z-index:2}
+.csr{min-height:32px;border-top:1px solid var(--bd);border-left:4px solid var(--bc,var(--bd));padding-left:2px}
+.csr.draft{background:var(--sf2);border-left-style:dashed}
+.csr.bad{background:var(--wat)}
+.dtc{position:relative;display:flex;align-items:center;justify-content:center;height:26px;border-radius:6px;border:1px solid var(--bd);background:var(--sf2);font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden}
+.dtc.chg{border-color:var(--wa);color:var(--wa)}
+.dtc input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}
+.csa{height:26px;font-size:11.5px;border:0;background:none;padding:0;text-overflow:ellipsis;min-width:0}
+.csn{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.csv{height:26px;border:1px solid var(--bd);border-radius:6px;background:var(--sf);padding:0 6px;text-align:right;font-size:16px;min-width:0}
+.csv::placeholder{color:var(--mut);opacity:.7;font-size:13px}
+.df{font-size:12.5px;font-weight:700;text-align:right}.df.neg{color:var(--chi)}.df.pos{color:var(--thu)}.df.z{color:var(--mut);font-weight:500;font-size:11px}.df.ok{color:var(--thu)}.df.mv{color:var(--wa);font-weight:600}
+.csr .act{display:flex;gap:3px;justify-content:flex-end}
+.b2{height:24px;min-width:24px;padding:0 6px;border-radius:6px;border:1px solid var(--bd);background:var(--sf);font:600 12px/1 inherit;font-family:inherit;color:var(--mut)}
+.b2.go{background:var(--ac);border-color:var(--ac);color:var(--act)}
+.sh{grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) 72px;font-size:11px;font-weight:600;color:var(--mut);min-height:20px;position:sticky;top:0;background:var(--bg);z-index:2;padding:0 10px 0 8px}
+.srow{display:block;border-left:4px solid var(--bc,var(--bd));padding:0 10px 0 4px;touch-action:auto}
+.srow .sg{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) 72px;gap:4px;align-items:center;min-height:28px}
+.srow .c{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.srow .c.d{color:var(--mut);font-size:12px}.srow .c.v{text-align:right;font-weight:600}
+.srow .sn{font-size:11.5px;color:var(--mut);padding:0 0 2px 48px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:-3px}
+.ed .g4{display:grid;grid-template-columns:50px minmax(0,1fr) minmax(0,1fr) 78px;gap:4px;align-items:center}
+.ed .g4 .dt{height:32px;padding:0 4px;justify-content:center;font-size:12.5px}
+.ed .g4 .sel{padding-left:6px;font-size:13px;height:32px}
+.ed .g4 .amtw{flex:none;height:32px;padding:0 5px;gap:2px}.ed .g4 .amt{font-size:16px;text-align:right}.ed .g4 .unit{font-size:11px}
 </style>
 </head>
 <body>
 <div id="app">
   <header id="ttl">Chi tiêu gia đình</header>
   <main>
-    <section class="tab" id="t-ghi"><div id="recon"></div><div class="so-h" id="soh"></div><div id="sof" hidden></div><div class="scroll" id="sol"></div></section>
+    <section class="tab" id="t-ghi"><div id="recon"></div><div id="split" role="separator" aria-label="Kéo để chia màn hình"><i></i></div><div class="so-h" id="soh"></div><div id="sof" hidden></div><div class="scroll" id="sol"></div></section>
     <section class="tab" id="t-bc"><div class="scroll" id="bc"></div></section>
     <section class="tab" id="t-tk"><div id="tkh" class="tkh"></div><div class="scroll" id="tk"></div></section>
     <section class="tab on" id="t-load"><div class="center" id="load"><div class="spin"></div><div>Đang tải…</div></div></section>
@@ -365,13 +396,6 @@ function usdRate() {
   let best = null; S.D.tg.forEach(t => { if (t.tien_te === 'USD' && (!best || t.ngay >= best.ngay)) best = t; });
   return best ? best.kvnd_moi_don_vi : 0;
 }
-function locked(t) {
-  if (t.nguoi_id !== me().id) return true;
-  if (t.la_dieu_chinh) return true;
-  if (t._p || !t.tao_luc) return false;
-  const ctl = S.D.ctl || [];
-  return [t.tai_khoan_id, t.tai_khoan_den_id].some(id => { const b = id && ctl.find(c => c.tai_khoan_id === id); return !!b && !after(t, b); });
-}
 function viewGd() {
   const rows = S.D.gd.slice(), idx = new Map(rows.map((r, i) => [r.id, i]));
   for (const it of S.q) {
@@ -381,7 +405,7 @@ function viewGd() {
       const acc = accById(p.tai_khoan_id), n = +p.so_tien, rate = acc && acc.tien_te === 'USD' ? usdRate() : 1;
       idx.set(p.id, rows.length);
       rows.push({ id: p.id, ngay: p.ngay, nguoi_id: me().id, loai: p.loai, tai_khoan_id: p.tai_khoan_id, tai_khoan_den_id: p.tai_khoan_den_id || '', danh_muc_id: p.danh_muc_id || '',
-        so_tien_nguyen_te: n, so_tien_kvnd: r1(n * rate), so_tien_den: p.so_tien_den || null, ghi_chu: p.ghi_chu || '', trang_thai: 'ok', la_dieu_chinh: 0, doi_soat_id: '', chuyen_id: '', _p: true });
+        so_tien_nguyen_te: n, so_tien_kvnd: r1(n * rate), so_tien_den: p.so_tien_den || null, ghi_chu: p.ghi_chu || '', trang_thai: 'ok', la_dieu_chinh: 0, doi_soat_id: p.doi_soat_id || '', chuyen_id: '', _p: true });
     } else if (it.a === 'tx.edit') {
       const i = idx.get(p.id); if (i == null) continue;
       const o = Object.assign({}, rows[i], { _p: true });
@@ -416,7 +440,8 @@ function applyPatch(pt) {
   (pt.ChuyenNoiBo || []).forEach(r => { up(S.D.cn, r); [r.tu_tai_khoan_id, r.den_tai_khoan_id].forEach(x => x && usedTk(x, true)); });
   (pt.TaiKhoan || []).forEach(r => up(S.D.tk, r));
   (pt.DanhMuc || []).forEach(r => up(S.D.dm, r));
-  (pt.DoiSoat || []).forEach(r => up(S.D.ds, r));
+  (pt.cs || []).forEach(r => up(S.D.cs || (S.D.cs = []), r));
+  (pt.cs_xoa || []).forEach(id => { S.D.cs = (S.D.cs || []).filter(r => r.id !== id); });
   (pt.TyGia || []).forEach(r => S.D.tg.push(r));
   (pt.NguoiDung || []).forEach(r => { const u = S.D.users.find(x => x.id === r.id); if (u) u.ten = r.ten; if (r.id === me().id) me().ten = r.ten; });
   (pt.xoa || []).forEach(x => { const k = x.bang === 'TaiKhoan' ? 'tk' : 'dm'; S.D[k] = S.D[k].filter(r => r.id !== x.id); });
@@ -548,11 +573,11 @@ function buildEditor(o) {
     amt2 = el('input', { class: 'amt', inputmode: 'decimal', placeholder: '0', autocomplete: 'off', value: v.amt2 || '', 'aria-label': 'Tiền nhận', style: 'font-size:16px;height:34px;line-height:34px', oninput: e => { v.amt2 = e.target.value; } });
     amt2w = el('div', { class: 'r' }, el('span', { class: 'lb' }, 'Nhận'), el('div', { class: 'amtw', style: 'flex:0 0 40%' }, amt2, el('span', { class: 'unit' }, 'k')));
     [...to.options].forEach(o => { if (o.textContent.slice(0, 1) !== '→') o.textContent = '→ ' + o.textContent; });
-    root.append(el('div', { class: 'r' }, el('div', { class: 'amtw' }, amt, unit), dt, acc, to), amt2w);
+    root.append(el('div', { class: 'g4' }, dt, acc, to, el('div', { class: 'amtw' }, amt, unit)), amt2w);
   } else {
     cat = catSel(mode, v.dm); v.dm = cat.value;
     cat.addEventListener('change', () => { v.dm = cat.value; ch(); });
-    root.append(el('div', { class: 'r' }, el('div', { class: 'amtw' }, amt, unit), dt, acc, cat));
+    root.append(el('div', { class: 'g4' }, mode === 'thu' ? [dt, cat, acc] : [dt, acc, cat], el('div', { class: 'amtw' }, amt, unit)));
   }
   root.append(el('div', { class: 'r' }, note, cx, ok));
   paint();
@@ -571,11 +596,11 @@ function newDraft(mode) {
   return { mode, v };
 }
 function remember(mode, v) { LAST[mode] = mode === 'chuyen' ? { acc: v.acc, to: v.to } : { acc: v.acc, dm: v.dm }; LS.set('ctgd_last2', LAST); }
-function openDraft(mode) {
+function openDraft(mode, preset) {
   const G = S.ghi;
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-  if (G.draft && G.draft.mode === mode) { G.draft = null; }
-  else { G.edit = null; G.ev = null; G.draft = newDraft(mode); const t = today().slice(0, 7); if (G.month !== t) G.month = t; }
+  if (!preset && G.draft && G.draft.mode === mode) { G.draft = null; }
+  else { G.edit = null; G.ev = null; G.draft = newDraft(mode); if (preset) Object.assign(G.draft.v, preset); else { const t = today().slice(0, 7); if (G.month !== t) G.month = t; } }
   renderSoHead(); renderSo(true);
   const a = $('#sol .draft .amt'); if (a) { $('#sol').scrollTop = 0; a.focus(); }
 }
@@ -612,6 +637,7 @@ async function submitDraft() {
   } else {
     if (!v.dm) return bad('Chưa có nhóm ' + (mode === 'chi' ? 'Chi' : 'Thu') + '. Vào TK để tạo.');
     rec = { id, loai: mode, ngay, tai_khoan_id: v.acc, danh_muc_id: v.dm, so_tien: n, ghi_chu: note };
+    if (v.cs) rec.doi_soat_id = v.cs;
   }
   remember(mode, v); G.draft = null;
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
@@ -643,52 +669,33 @@ function soRows() {
     return true;
   }).sort((a, b) => (b.ngay.localeCompare(a.ngay)) || ((b.tao_luc || '9') + b.id).localeCompare((a.tao_luc || '9') + a.id));
 }
-function rowInfo(t) {
-  const who = S.ghi.who === 'all' || t.nguoi_id !== me().id ? ' · ' + uname(t.nguoi_id) : '';
-  const acc = accById(t.tai_khoan_id), note = t.ghi_chu ? ' · ' + t.ghi_chu : '';
-  const cn = t.chuyen_id && S.D.cn.find(c => c.id === t.chuyen_id);
-  let title, sub, v, cls, color = 'var(--mut)';
-  const amt = fmt(t.so_tien_nguyen_te) + (acc && acc.tien_te === 'USD' ? '$' : '');
-  const an = accName(acc);
+function rowCols(t) {
+  const acc = accById(t.tai_khoan_id), den = accById(t.tai_khoan_den_id), cn = t.chuyen_id && S.D.cn.find(c => c.id === t.chuyen_id);
+  const amt = fmt(t.so_tien_nguyen_te) + (acc && acc.tien_te === 'USD' ? '$' : ''), A = accName(acc), ac = accColor(acc);
   switch (t.loai) {
-    case 'chi': title = catLabel(t.danh_muc_id); sub = an + who + note; v = '−' + amt; cls = 'chi'; color = catColor(t.danh_muc_id); break;
-    case 'thu': title = catLabel(t.danh_muc_id); sub = an + who + note; v = '+' + amt; cls = 'thu'; color = catColor(t.danh_muc_id); break;
-    case 'chuyen': title = 'Chuyển'; sub = an + ' → ' + accName(accById(t.tai_khoan_den_id)) + who + note; v = amt; cls = 'ch'; color = accColor(acc); break;
-    case 'chuyen_di': title = 'Chuyển cho ' + (cn ? uname(cn.den_nguoi_id) : '?'); sub = an + who + (cn ? ' · ' + ({ cho_xac_nhan: 'chờ nhận', da_xac_nhan: 'đã nhận', da_huy: 'đã hủy' })[cn.trang_thai] : ''); v = '−' + amt; cls = 'chi'; color = accColor(acc); break;
-    case 'chuyen_den': title = 'Nhận từ ' + (cn ? uname(cn.tu_nguoi_id) : '?'); sub = an + who; v = '+' + amt; cls = 'thu'; color = accColor(acc); break;
-    case 'chuyen_hoan': title = 'Hoàn lại (chuyển bị hủy)'; sub = an + who; v = '+' + amt; cls = 'thu'; color = accColor(acc); break;
-    case 'mo_dau': title = 'Số dư mở đầu'; sub = an + who; v = (t.so_tien_nguyen_te < 0 ? '−' : '+') + fmt(Math.abs(t.so_tien_nguyen_te)); cls = 'ch'; color = accColor(acc); break;
-    case 'dinh_gia_lai': title = 'Định giá lại'; sub = an + who; v = (t.so_tien_kvnd < 0 ? '−' : '+') + fmt(Math.abs(t.so_tien_kvnd)); cls = t.so_tien_kvnd < 0 ? 'chi' : 'thu'; color = accColor(acc); break;
-    default: title = t.loai; sub = ''; v = amt; cls = 'ch';
+    case 'chi': return { from: A, fc: ac, to: catLabel(t.danh_muc_id), tc: catColor(t.danh_muc_id), v: '−' + amt, cls: 'chi' };
+    case 'thu': return { from: catLabel(t.danh_muc_id), fc: catColor(t.danh_muc_id), to: A, tc: ac, v: '+' + amt, cls: 'thu' };
+    case 'chuyen': return { from: A, fc: ac, to: accName(den), tc: accColor(den), v: amt, cls: 'ch' };
+    case 'chuyen_di': return { from: A, fc: ac, to: '→ ' + (cn ? uname(cn.den_nguoi_id) : '?') + (cn && cn.trang_thai === 'cho_xac_nhan' ? ' (chờ)' : ''), tc: 'var(--mut)', v: '−' + amt, cls: 'chi' };
+    case 'chuyen_den': return { from: 'Từ ' + (cn ? uname(cn.tu_nguoi_id) : '?'), fc: 'var(--mut)', to: A, tc: ac, v: '+' + amt, cls: 'thu' };
+    case 'chuyen_hoan': return { from: 'Hoàn lại', fc: 'var(--mut)', to: A, tc: ac, v: '+' + amt, cls: 'thu' };
+    case 'mo_dau': return { from: 'Số dư đầu', fc: 'var(--mut)', to: A, tc: ac, v: (t.so_tien_nguyen_te < 0 ? '−' : '+') + fmt(Math.abs(t.so_tien_nguyen_te)), cls: 'ch' };
+    case 'dinh_gia_lai': return { from: 'Định giá lại', fc: 'var(--mut)', to: A, tc: ac, v: (t.so_tien_kvnd < 0 ? '−' : '+') + fmt(Math.abs(t.so_tien_kvnd)), cls: t.so_tien_kvnd < 0 ? 'chi' : 'thu' };
   }
-  return { title, sub, v, cls, color };
+  return { from: t.loai, fc: 'var(--mut)', to: A, tc: ac, v: amt, cls: 'ch' };
 }
-const canDel = t => t.nguoi_id === me().id && ['chi', 'thu', 'chuyen'].includes(t.loai) && !t.la_dieu_chinh && !locked(t);
 function mkRow(t) {
-  const i = rowInfo(t);
-  const bd = el('div', { class: 'bd', style: '--bc:' + i.color },
-    el('div', { class: 'l' }, el('div', { class: 't' }, i.title, t.la_dieu_chinh ? el('span', { class: 'tag' }, 'đối soát') : null, t._p ? el('span', { class: 'tag w' }, 'chờ gửi') : null, locked(t) && t.nguoi_id === me().id && !t.la_dieu_chinh ? el('span', { class: 'tag' }, '🔒') : null),
-      el('div', { class: 's' }, i.sub)),
-    el('div', { class: 'v ' + i.cls }, i.v));
-  const row = el('div', { class: 'srow' });
-  const can = canDel(t);
-  if (can) row.append(el('button', { class: 'del', onclick: () => { enqueue('tx.del', { id: t.id }); toast('Đã hủy giao dịch', [{ t: 'Hoàn tác', f: () => restoreTx(t) }]); } }, 'Hủy'));
-  row.append(bd);
-  let sx = 0, sy = 0, dx = 0, drag = false, open = false;
-  row.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; drag = false; }, { passive: true });
-  row.addEventListener('touchmove', e => {
-    if (!can) return; const x = e.touches[0].clientX - sx, y = e.touches[0].clientY - sy;
-    if (!drag && Math.abs(x) > 10 && Math.abs(x) > Math.abs(y)) { drag = true; bd.classList.add('drag'); }
-    if (drag) { dx = Math.max(-80, Math.min(0, (open ? -80 : 0) + x)); bd.style.transform = 'translateX(' + dx + 'px)'; }
-  }, { passive: true });
-  row.addEventListener('touchend', () => { if (!drag) return; bd.classList.remove('drag'); open = dx < -40; bd.style.transform = open ? 'translateX(-80px)' : ''; setTimeout(() => { drag = false; }, 50); });
-  bd.addEventListener('click', () => { if (drag) return; if (open) { open = false; bd.style.transform = ''; return; } openEdit(t); });
+  const c = rowCols(t), who = S.ghi.who === 'all' || t.nguoi_id !== me().id ? uname(t.nguoi_id) : '';
+  const note = [who, t.ghi_chu, t._p ? 'chờ gửi' : ''].filter(Boolean).join(' · ');
+  const row = el('div', { class: 'srow', style: '--bc:' + c.tc, onclick: () => openEdit(t) },
+    el('div', { class: 'sg' }, el('span', { class: 'c d' }, dateShort(t.ngay)), el('span', { class: 'c f', style: 'color:' + c.fc }, c.from), el('span', { class: 'c o', style: 'color:' + c.tc }, c.to), el('span', { class: 'c v ' + c.cls }, c.v)),
+    note ? el('div', { class: 'sn' }, note) : null);
   return row;
 }
 function restoreTx(t) {
   enqueue('tx.add', { id: nid('t'), loai: t.loai, ngay: t.ngay, tai_khoan_id: t.tai_khoan_id, tai_khoan_den_id: t.tai_khoan_den_id, danh_muc_id: t.danh_muc_id, so_tien: t.so_tien_nguyen_te, so_tien_den: t.so_tien_den, ghi_chu: t.ghi_chu });
 }
-// bấm vào dòng: mở ngay tại chỗ, cùng bộ nhập như khi ghi mới
+// bấm vào dòng: mở ngay tại chỗ, cùng các cột như lúc ghi mới
 function openEdit(t) {
   const G = S.ghi;
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
@@ -698,32 +705,33 @@ function openEdit(t) {
   renderSo(true);
 }
 function mkEditRow(t) {
-  const G = S.ghi, mine = t.nguoi_id === me().id, i = rowInfo(t);
-  const editable = mine && ['chi', 'thu', 'chuyen'].includes(t.loai) && !t.la_dieu_chinh && !locked(t);
-  const box = el('div', { class: 'edrow', style: '--bc:' + i.color });
+  const G = S.ghi, mine = t.nguoi_id === me().id, c = rowCols(t);
+  const editable = mine && ['chi', 'thu', 'chuyen'].includes(t.loai);
+  const box = el('div', { class: 'edrow', style: '--bc:' + c.tc });
   const close = () => { G.edit = null; G.ev = null; renderSo(true); };
+  const del = () => { close(); enqueue('tx.del', { id: t.id }); toast('Đã hủy giao dịch', [{ t: 'Hoàn tác', f: () => restoreTx(t) }]); };
   if (!editable) {
-    const cn = t.chuyen_id && S.D.cn.find(c => c.id === t.chuyen_id);
-    const why = !mine ? 'Giao dịch của ' + uname(t.nguoi_id) + ', bạn chỉ xem được.' : t.la_dieu_chinh ? 'Bút toán do đối soát tạo. Muốn đổi, hãy hoàn tác lần đối soát gần nhất của tài khoản (khung Đối soát › Tất cả › Nhập).' : locked(t) ? 'Giao dịch nằm trước mốc đối soát của tài khoản nên đã khóa. Muốn sửa, hãy hoàn tác lần đối soát gần nhất của tài khoản (khung Đối soát › Tất cả › Nhập).' : 'Loại giao dịch này không sửa trực tiếp.';
-    box.append(el('div', { style: 'display:flex;justify-content:space-between;gap:8px' }, el('div', null, el('div', { style: 'font-weight:600' }, i.title), el('div', { class: 'note', style: 'padding:2px 0' }, dmy(t.ngay) + ' · ' + i.sub)), el('div', { class: 'v ' + i.cls, style: 'font-weight:700;font-size:17px' }, i.v)), el('div', { class: 'lock' }, why));
+    const cn = t.chuyen_id && S.D.cn.find(x => x.id === t.chuyen_id);
+    const deletable = mine && ['dinh_gia_lai', 'mo_dau'].includes(t.loai);
+    const why = !mine ? 'Giao dịch của ' + uname(t.nguoi_id) + ', bạn chỉ xem được.' : deletable ? 'Loại này không sửa trực tiếp, bạn chỉ xóa được.' : 'Khoản chuyển giữa hai người không sửa trực tiếp.';
+    box.append(el('div', { style: 'display:flex;justify-content:space-between;gap:8px' }, el('div', null, el('div', { style: 'font-weight:600' }, c.from + ' → ' + c.to), el('div', { class: 'note', style: 'padding:2px 0' }, dmy(t.ngay) + (t.ghi_chu ? ' · ' + t.ghi_chu : ''))), el('div', { class: 'v ' + c.cls, style: 'font-weight:700;font-size:17px' }, c.v)), el('div', { class: 'lock' }, why));
     const acts = el('div', { class: 'acts' });
     if (cn && cn.trang_thai === 'cho_xac_nhan' && cn.tu_nguoi_id === me().id && t.loai === 'chuyen_di')
       acts.append(el('button', { class: 'btn dng', onclick: async () => { close(); await online(async () => { const d = await api('cn.cancel', { id: cn.id }); applyPatch(d.patch); renderAll(true); toast('Đã hủy khoản chuyển, tiền hoàn lại.'); }); } }, 'Hủy khoản chuyển'));
+    if (deletable) acts.append(el('button', { class: 'btn dng', onclick: del }, 'Xóa'));
     acts.append(el('button', { class: 'btn sec', onclick: close }, 'Đóng')); box.append(acts); return box;
   }
   const v = G.ev;
   const save = () => {
     const n = numRaw(v.amt); if (!(n > 0)) { toast('Số tiền không hợp lệ.', null, 'er'); return; }
-    const p = { id: t.id }, c = (k, x, old) => { if (x !== old) p[k] = x; };
-    c('so_tien', n, t.so_tien_nguyen_te); c('tai_khoan_id', v.acc, t.tai_khoan_id); c('ngay', v.ngay || today(), t.ngay); c('ghi_chu', v.note.trim(), t.ghi_chu || '');
-    if (t.loai !== 'chuyen') c('danh_muc_id', v.dm, t.danh_muc_id);
-    else { c('tai_khoan_den_id', v.to, t.tai_khoan_den_id); if (needAmt2(v.acc, v.to)) { const n2 = numRaw(v.amt2); if (n2 > 0 && n2 !== t.so_tien_den) p.so_tien_den = n2; } }
+    const p = { id: t.id }, cc = (k, x, old) => { if (x !== old) p[k] = x; };
+    cc('so_tien', n, t.so_tien_nguyen_te); cc('tai_khoan_id', v.acc, t.tai_khoan_id); cc('ngay', v.ngay || today(), t.ngay); cc('ghi_chu', v.note.trim(), t.ghi_chu || '');
+    if (t.loai !== 'chuyen') cc('danh_muc_id', v.dm, t.danh_muc_id);
+    else { cc('tai_khoan_den_id', v.to, t.tai_khoan_den_id); if (needAmt2(v.acc, v.to)) { const n2 = numRaw(v.amt2); if (n2 > 0 && n2 !== t.so_tien_den) p.so_tien_den = n2; } }
     close(); if (Object.keys(p).length > 1) { enqueue('tx.edit', p); toast('Đã sửa'); }
   };
-  const ed = buildEditor({ mode: t.loai, v, submit: save, noOther: true, label: 'Lưu' });
-  box.append(ed.root, el('div', { class: 'acts' },
-    el('button', { class: 'btn dng', onclick: () => { close(); enqueue('tx.del', { id: t.id }); toast('Đã hủy giao dịch', [{ t: 'Hoàn tác', f: () => restoreTx(t) }]); } }, 'Hủy giao dịch'),
-    el('button', { class: 'btn sec', onclick: close }, 'Đóng')));
+  const ed = buildEditor({ mode: t.loai, v, submit: save, noOther: true, label: 'Lưu', cancel: close });
+  box.append(ed.root, el('div', { class: 'acts' }, el('button', { class: 'btn dng', onclick: del }, 'Hủy giao dịch')));
   return box;
 }
 function renderSoHead() {
@@ -751,23 +759,21 @@ function renderSo(force) {
   const box = $('#sol'); if (!box || !S.D) return;
   if (!force && (S.ghi.edit || S.ghi.draft) && box.contains(document.activeElement)) return; // đang gõ trong dòng nhập/sửa
   const keep = box.scrollTop; clear(box);
+  box.append(el('div', { class: 'sh' }, el('span', null, 'Ngày'), el('span', null, 'Từ'), el('span', null, 'Đến'), el('span', { style: 'text-align:right' }, 'Số tiền')));
   if (S.ghi.draft) box.append(mkDraftRow());
   const rows = soRows();
   if (!rows.length) { box.append(el('div', { class: 'empty' }, 'Chưa có giao dịch trong tháng này.')); box.scrollTop = keep; return; }
-  let cur = '', tot = 0, head = null;
-  const fin = () => { if (head) head.lastChild.textContent = tot ? 'Chi ' + fmt(tot) : ''; };
-  rows.forEach(t => {
-    if (t.ngay !== cur) { fin(); cur = t.ngay; tot = 0; head = el('div', { class: 'dh' }, el('span', null, dayLabel(cur)), el('span')); box.append(head); }
-    if (t.loai === 'chi' && !t.la_dieu_chinh) tot += t.so_tien_kvnd;
-    box.append(S.ghi.edit === t.id ? mkEditRow(t) : mkRow(t));
-  });
-  fin(); box.scrollTop = keep;
+  rows.forEach(t => box.append(S.ghi.edit === t.id ? mkEditRow(t) : mkRow(t)));
+  box.scrollTop = keep;
 }
-/* ---------- Đối soát từng tài khoản, ngay trên đầu tab Ghi ---------- */
-const RC = { open: LS.get('ctgd_rc_open', true), all: false, ed: null, busy: false };
+
+/* ---------- Chốt số dư (điểm kiểm tra theo ngày), bảng ở đầu tab Ghi ---------- */
+const RC = { all: false, nw: null, d: {} };
 const rnd = (a, n) => a.tien_te === 'USD' ? r2(n) : r1(n);
 const signed = n => (n > 0 ? '+' : n < 0 ? '−' : '') + fmt(Math.abs(n));
-function after(t, b) { if (t._p || !t.tao_luc) return true; return t.ngay > b.ngay_chot || (t.ngay === b.ngay_chot && t.tao_luc > b.chot_luc); }
+const vnDay = iso => new Date(Date.parse(iso) + 7 * 3600e3).toISOString().slice(0, 10);
+const dispNat = (a, nat) => a.phia === 'no' ? -nat : nat;
+function inRange(t, cp) { return t.ngay < cp.ngay || (t.ngay === cp.ngay && (cp.eod || t.doi_soat_id === cp.id || (!t._p && (t.tao_luc || '') <= cp.chot_luc))); }
 function tacDong(t, id) {
   const n = t.so_tien_nguyen_te || 0;
   switch (t.loai) {
@@ -777,135 +783,91 @@ function tacDong(t, id) {
   }
   return 0;
 }
-// với mỗi tài khoản: số dư kỳ vọng = số dư đã xác nhận lần cuối + các giao dịch ghi sau đó
-function reconRows() {
-  const uid = me().id, ctl = S.D.ctl || [];
-  const gd = viewGd().filter(t => t.nguoi_id === uid && t.trang_thai === 'ok' && !t.la_dieu_chinh);
-  return myAccs().map(a => {
-    const usd = a.tien_te === 'USD', b = ctl.find(c => c.tai_khoan_id === a.id);
+function viewCs() {
+  const m = new Map((S.D.cs || []).map(c => [c.id, c]));
+  for (const it of S.q) {
+    if (it.a === 'cs.set') {
+      const p = it.p, a = accById(p.tai_khoan_id); if (!a) continue;
+      m.set(p.id, { id: p.id, tai_khoan_id: p.tai_khoan_id, ngay: p.ngay, chot_luc: (m.get(p.id) || {}).chot_luc || new Date(it.t).toISOString(), so_nguyen_te: rnd(a, (a.phia === 'no' ? -1 : 1) * p.so_du), ty_gia: a.tien_te === 'USD' ? (usdRate() || 1) : 1, _p: true });
+    } else if (it.a === 'cs.del') m.delete(it.p.id);
+  }
+  return [...m.values()].map(c => Object.assign({ eod: c.ngay < vnDay(c.chot_luc) }, c));
+}
+// lệch của một điểm chốt = số chốt − (số điểm trước + thu chi nằm giữa hai điểm)
+function ledger() {
+  const uid = me().id, gd = viewGd().filter(t => t.nguoi_id === uid && t.trang_thai === 'ok'), cs = viewCs();
+  const rows = [], props = [], nones = [], cmp = (a, b) => a.ngay < b.ngay ? -1 : a.ngay > b.ngay ? 1 : (a.chot_luc < b.chot_luc ? -1 : a.chot_luc > b.chot_luc ? 1 : 0);
+  myAccs().forEach(a => {
+    const cps = cs.filter(c => c.tai_khoan_id === a.id).sort(cmp);
+    if (!cps.length) { nones.push({ a }); return; }
     const mine = gd.filter(t => t.tai_khoan_id === a.id || t.tai_khoan_den_id === a.id);
-    const R = { a, b, first: false, nat: 0, mv: 0, n: 0, rate: 1 };
-    if (b) {
-      R.nat = b.so_nguyen_te || 0; R.rate = usd ? (b.ty_gia || usdRate() || 1) : 1;
-      mine.filter(t => after(t, b)).forEach(t => { R.n++; R.mv += tacDong(t, a.id); });
-    } else {
-      const md = mine.find(t => t.loai === 'mo_dau' && t.tai_khoan_id === a.id);
-      if (!md) { R.first = true; return R; }
-      R.rate = usd && md.so_tien_nguyen_te ? Math.abs(md.so_tien_kvnd / md.so_tien_nguyen_te) : 1;
-      mine.forEach(t => { if (t.loai === 'mo_dau') R.nat += tacDong(t, a.id); else { R.n++; R.mv += tacDong(t, a.id); } });
-    }
-    R.mv = rnd(a, R.mv); R.nat = rnd(a, R.nat + R.mv);
-    R.need = R.mv !== 0;
-    return R;
+    cps.forEach((cp, i) => {
+      let diff = null;
+      if (i > 0) { const pv = cps[i - 1]; let sum = 0; mine.forEach(t => { if (!inRange(t, pv) && inRange(t, cp)) sum += tacDong(t, a.id); }); diff = rnd(a, cp.so_nguyen_te - (pv.so_nguyen_te + sum)); }
+      rows.push({ a, cp, diff, last: i === cps.length - 1, first: i === 0 });
+    });
+    const last = cps[cps.length - 1]; let mv = 0; mine.forEach(t => { if (!inRange(t, last)) mv += tacDong(t, a.id); }); mv = rnd(a, mv);
+    if (mv !== 0) props.push({ a, last, mv, nat: rnd(a, last.so_nguyen_te + mv) });
   });
+  return { rows, props, nones };
 }
-const dsp = (R, x) => fmt(R.a.phia === 'no' ? -x : x) + (R.a.tien_te === 'USD' ? '$' : '');
-function calcRec(R, E) {
-  const a = R.a, usd = a.tien_te === 'USD', debt = a.phia === 'no';
-  if (!String(E.val).trim() || !isFinite(numRaw(E.val))) return null;
-  const rate = usd ? numRaw(E.rate) : 1;
-  if (usd && !(rate > 0)) return { bad: true };
-  if (R.first) return { rest: 0, fx: 0 };
-  const natMoi = rnd(a, (debt ? -1 : 1) * numRaw(E.val));
-  return { rest: r1((natMoi - R.nat) * rate), fx: usd ? r1(R.nat * (rate - R.rate)) : 0 };
+const csUndo = id => { const i = S.q.findIndex(x => x.a === 'cs.set' && x.p.id === id && !x.sending); if (i >= 0) { S.q.splice(i, 1); saveQ(); renderAll(true); } else enqueue('cs.del', { id }); };
+function csSet(payload, label) {
+  enqueue('cs.set', payload);
+  if (label) toast(label, [{ t: 'Hoàn tác', f: () => csUndo(payload.id) }]);
 }
-function interestCat() {
-  const ok = id => { const d = dmById(id); return d && !d.an; };
-  if (ok('c_thu_taisan_1')) return 'c_thu_taisan_1';
-  if (ok('c_thu_taisan')) return 'c_thu_taisan';
-  return 'c_sys_thu_chua_ro';
+const dtCell = (ngay, on) => {
+  const i = el('input', { type: 'date', max: today(), value: ngay, 'aria-label': 'Ngày' });
+  i.addEventListener('change', () => { if (i.value) on(i.value); });
+  return el('label', { class: 'dtc' + (ngay !== today() ? ' chg' : '') }, el('span', null, dateShort(ngay)), i);
+};
+const accCell = (val, on) => {
+  const s = el('select', { class: 'csa', 'aria-label': 'Tài khoản' });
+  mainsTk().forEach(m => S.D.tk.filter(a => a.parent_id === m.id && (a.trang_thai === 'mo' || a.id === val)).sort(byTT).forEach(a => s.append(el('option', { value: a.id }, m.ten + ' › ' + a.ten + (a.tien_te === 'USD' ? ' (USD)' : '')))));
+  s.value = val; s.addEventListener('change', () => on(s.value)); return s;
+};
+const valIn = (val, ph, on, enter) => {
+  const i = el('input', { class: 'csv', inputmode: 'decimal', autocomplete: 'off', enterkeyhint: 'done', placeholder: ph, value: val, 'aria-label': 'Số dư' });
+  i.addEventListener('change', () => on(i.value));
+  i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); on(i.value, true); i.blur(); } });
+  return i;
+};
+const ib2 = (txt, label, f, cls) => el('button', { class: 'b2 keep ' + (cls || ''), type: 'button', 'aria-label': label, title: label, onclick: f }, txt);
+function gan(r) {
+  const k = r.diff < 0 ? 'chi' : 'thu';
+  S.ghi.month = r.cp.ngay.slice(0, 7);
+  openDraft(k, { acc: r.a.id, ngay: r.cp.ngay === today() ? '' : r.cp.ngay, amt: String(Math.abs(r.diff)), cs: r.cp.id });
 }
-function diffSel(rest, a, cur) {
-  const k = rest < 0 ? 'chi' : 'thu', s = el('select', { class: 'sel2', 'aria-label': 'Gán chênh lệch vào' });
-  const md = (accById(a.parent_id) || {}).chenh_lech_mac_dinh, sys = k === 'chi' ? 'c_sys_chi_chua_ro' : 'c_sys_thu_chua_ro';
-  const def = md === 'dinh_gia_lai' ? 'dgl' : (md === 'lai_tiet_kiem' && rest > 0 ? interestCat() : sys);
-  const opt = (v, t) => el('option', { value: v }, t);
-  s.append(opt(sys, k === 'chi' ? 'Chi chưa rõ' : 'Thu chưa rõ'), opt('dgl', 'Định giá lại (không tính chi/thu)'));
-  topCats(k).forEach(t => {
-    if (!t.an) s.append(opt(t.id, t.ten));
-    S.D.dm.filter(d => d.parent_id === t.id && !d.an).sort(byTT).forEach(c => s.append(opt(c.id, t.ten + ' › ' + c.ten)));
-  });
-  const has = v => v && [...s.options].some(o => o.value === v);
-  s.value = has(cur) ? cur : has(def) ? def : sys;
-  return s;
+function cpRow(r) {
+  const { a, cp } = r, el0 = { ngay: cp.ngay, acc: cp.tai_khoan_id };
+  const save = (o, v, enter) => {
+    const x = Object.assign({}, el0, o), vv = v !== undefined ? numRaw(v) : dispNat(a, cp.so_nguyen_te);
+    if (!isFinite(vv)) { renderRecon(true); return; }
+    csSet({ id: cp.id, tai_khoan_id: x.acc, ngay: x.ngay, so_du: vv });
+  };
+  const diff = r.first ? el('span', { class: 'df z' }, 'đầu') : r.diff === 0 ? el('span', { class: 'df ok' }, '✓') : el('span', { class: 'df ' + (r.diff < 0 ? 'neg' : 'pos') }, signed(r.diff));
+  return el('div', { class: 'csr' + (r.diff ? ' bad' : ''), style: '--bc:' + accColor(a) },
+    dtCell(cp.ngay, d => save({ ngay: d })), accCell(cp.tai_khoan_id, v => save({ acc: v })),
+    valIn(String(dispNat(a, cp.so_nguyen_te)), '0', v => save({}, v)), diff,
+    el('div', { class: 'act' }, r.diff ? ib2('Gán', 'Gán độ lệch vào một khoản thu chi', () => gan(r), 'go') : null,
+      ib2('✕', 'Xóa lần chốt', () => { enqueue('cs.del', { id: cp.id }); toast('Đã xóa lần chốt', [{ t: 'Hoàn tác', f: () => enqueue('cs.set', { id: cp.id, tai_khoan_id: cp.tai_khoan_id, ngay: cp.ngay, so_du: dispNat(a, cp.so_nguyen_te) }) }]); })));
 }
-async function settle() {
-  for (let i = 0; i < 40 && (S.q.length || S.flushing); i++) { if (S.offline) break; if (!S.flushing) await flush(); else await new Promise(r => setTimeout(r, 150)); }
-  return !S.q.length;
-}
-async function reconCall(R, payload, rest) {
-  if (RC.busy) return false; RC.busy = true;
-  try {
-    if (!(await settle())) { toast('Còn giao dịch chưa gửi được. Có mạng rồi thử lại.', null, 'er'); return false; }
-    const r = await online(async () => { const d = await api('soat.acc', payload); applyPatch(d.patch); return d; });
-    if (!r) return false;
-    RC.ed = null;
-    await reloadBoot(true);
-    toast('Đã đối soát ' + R.a.ten + (rest ? ' · lệch ' + signed(rest) : ''), [{ t: 'Hoàn tác', f: () => undoRecon(payload.id) }]);
-    return true;
-  } finally { RC.busy = false; renderRecon(true); }
-}
-async function undoRecon(id) {
-  const r = await online(async () => { const d = await api('soat.undo', { id }); applyPatch(d.patch); return d; });
-  if (r) { await reloadBoot(true); toast('Đã hoàn tác đối soát.'); }
-}
-function reconMatch(R) {
-  const usd = R.a.tien_te === 'USD';
-  reconCall(R, { id: nid('d'), ngay: today(), tai_khoan_id: R.a.id, so_du: R.a.phia === 'no' ? -R.nat : R.nat, ty_gia: usd ? R.rate : undefined }, 0);
-}
-function openRecon(R) {
-  const usd = R.a.tien_te === 'USD';
-  RC.ed = { id: R.a.id, ngay: '', val: '', rate: usd ? String(usdRate() || R.rate || '') : '', dm: null, k: null };
-  renderRecon(true);
-  const i = $('#recon .rx .in:not(.dtin)'); if (i) i.focus();
-}
-function reconEdit(R) {
-  const a = R.a, usd = a.tien_te === 'USD', E = RC.ed;
-  const box = el('div', { class: 'rx', style: '--bc:' + accColor(a) });
-  const inp = el('input', { class: 'in', inputmode: 'decimal', autocomplete: 'off', enterkeyhint: 'done', placeholder: R.first ? 'Số dư hiện có' : 'Số dư thực tế', value: E.val, 'aria-label': 'Số dư thực tế ' + a.ten });
-  const rate = usd ? el('input', { class: 'in rt', inputmode: 'decimal', autocomplete: 'off', placeholder: 'Tỷ giá', value: E.rate, 'aria-label': 'Tỷ giá USD' }) : null;
-  const dtI = R.first ? el('input', { class: 'in dtin', type: 'date', max: today(), value: E.ngay || today(), 'aria-label': 'Ngày của số dư ban đầu' }) : null;
-  if (dtI) dtI.addEventListener('change', () => { E.ngay = dtI.value && dtI.value !== today() ? dtI.value : ''; paint(); });
-  const info = el('div', { class: 'rinf' }), selw = el('div', { class: 'r' });
-  const go = el('button', { class: 'b go keep', type: 'button', 'aria-label': 'Xác nhận', onclick: submit }, '✓');
-  const no = el('button', { class: 'b keep', type: 'button', 'aria-label': 'Đóng', onclick: () => { RC.ed = null; renderRecon(true); } }, '✕');
-  let sel = null;
-  function paint() {
-    const c = calcRec(R, E);
-    if (!c || c.bad) { info.textContent = c && c.bad ? 'Nhập tỷ giá USD.' : ''; info.className = 'rinf'; clear(selw); sel = null; return; }
-    const parts = [];
-    if (R.first) parts.push('Số dư cuối ngày ' + dmy(E.ngay || today()) + ' = ' + fmt(numRaw(E.val)) + (usd ? '$' : '') + '. Giao dịch sau ngày đó tự cộng vào.');
-    else {
-      parts.push(c.rest === 0 && c.fx === 0 ? 'Khớp.' : 'Lệch ' + signed(c.rest) + 'k');
-      if (c.fx) parts.push('Tỷ giá ' + signed(c.fx) + 'k → định giá lại.');
-    }
-    info.textContent = parts.join(' '); info.className = 'rinf ' + (c.rest < 0 ? 'neg' : c.rest > 0 ? 'pos' : 'z');
-    if (c.rest === 0) { clear(selw); sel = null; return; }
-    const k = c.rest < 0 ? 'chi' : 'thu';
-    if (!sel || E.k !== k) { E.k = k; E.dm = null; sel = diffSel(c.rest, a, null); sel.addEventListener('change', () => { E.dm = sel.value; }); clear(selw).append(el('span', { class: 'lb' }, 'vào'), sel); }
-  }
-  async function submit() {
-    const c = calcRec(R, E); if (!c) return toast('Nhập số dư.', null, 'er', 2000); if (c.bad) return toast('Nhập tỷ giá USD.', null, 'er', 2000);
-    go.textContent = '…';
-    await reconCall(R, { id: nid('d'), ngay: R.first ? (E.ngay || today()) : today(), tai_khoan_id: a.id, so_du: numRaw(E.val), ty_gia: usd ? numRaw(E.rate) : undefined, danh_muc_id: c.rest !== 0 && sel ? sel.value : undefined }, c.rest);
-  }
-  inp.addEventListener('input', () => { E.val = inp.value; paint(); });
-  inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); submit(); } });
-  if (rate) rate.addEventListener('input', () => { E.rate = rate.value; paint(); });
-  const top = el('div', { class: 'r' }, el('div', { class: 'l' }, el('span', { class: 'gn' }, grpName(a) + ' › '), el('b', null, a.ten + (a.phia === 'no' ? ' (nợ)' : '')), ' ', el('span', { class: 'k' }, R.first ? 'số dư ban đầu' : 'kỳ vọng ' + dsp(R, R.nat) + (R.b ? ' · từ ' + dmy(R.b.ngay_chot) : ''))), no);
-  box.append(top, el('div', { class: 'r' }, dtI, inp, rate, go), info, selw);
-  if (R.b && R.b.doi_soat_id) box.append(el('button', { class: 'ulink keep', type: 'button', onclick: async () => { if (confirm('Hoàn tác lần đối soát ' + a.ten + ' ngày ' + dmy(R.b.ngay_chot) + '?')) { RC.ed = null; await undoRecon(R.b.doi_soat_id); renderRecon(true); } } }, '↶ Hoàn tác lần đối soát ' + dmy(R.b.ngay_chot)));
-  paint();
-  return box;
-}
-function reconRowEl(R) {
-  const a = R.a;
-  const l = el('div', { class: 'l', onclick: () => openRecon(R) }, el('span', { class: 'gn' }, grpName(a) + ' › '), el('b', null, a.ten + (a.phia === 'no' ? ' (nợ)' : '')), ' ',
-    R.first ? el('span', { class: 'k' }, 'chưa có số dư ban đầu')
-      : [el('span', { class: 'k' }, 'kỳ vọng ' + dsp(R, R.nat)), R.need ? el('span', { class: 'dl ' + ((a.phia === 'no' ? -R.mv : R.mv) < 0 ? 'neg' : 'pos') }, ' ' + signed(a.phia === 'no' ? -R.mv : R.mv)) : null]);
-  return el('div', { class: 'rr', style: '--bc:' + accColor(a) }, l,
-    R.first ? null : el('button', { class: 'b go keep', type: 'button', onclick: () => reconMatch(R) }, 'Khớp'),
-    el('button', { class: 'b keep', type: 'button', onclick: () => openRecon(R) }, 'Nhập'));
+// dòng chưa chốt: tài khoản có phát sinh sau lần chốt cuối (gợi ý số dư), hoặc chưa có số dư ban đầu
+function draftRow(a, key, prop) {
+  const D = RC.d[key] || (RC.d[key] = { ngay: '', val: '' });
+  const go = () => {
+    const raw = String(D.val).trim(), v = raw ? numRaw(raw) : (prop ? dispNat(a, prop.nat) : NaN);
+    if (!isFinite(v)) { toast('Nhập số dư.', null, 'er', 2000); return; }
+    delete RC.d[key]; if (key === 'new') RC.nw = null;
+    csSet({ id: nid('d'), tai_khoan_id: a.id, ngay: D.ngay || today(), so_du: v }, 'Đã chốt ' + a.ten + ' ' + fmt(v) + (a.tien_te === 'USD' ? '$' : ''));
+  };
+  const ph = prop ? String(dispNat(a, prop.nat)) : 'Số dư đầu';
+  const df = prop ? el('span', { class: 'df mv', title: 'Phát sinh sau lần chốt gần nhất' }, signed(dispNat(a, prop.mv))) : el('span', { class: 'df z' }, 'đầu');
+  return el('div', { class: 'csr draft', style: '--bc:' + accColor(a) },
+    dtCell(D.ngay || today(), d => { D.ngay = d === today() ? '' : d; renderRecon(true); }),
+    key === 'new' ? accCell(a.id, v => { RC.nw = { acc: v }; renderRecon(true); }) : el('div', { class: 'csn' }, el('span', { class: 'gn' }, grpName(a) + ' › '), a.ten),
+    valIn(D.val, ph, (v, enter) => { D.val = v; if (enter) go(); }), df,
+    el('div', { class: 'act' }, ib2('✓', 'Chốt số dư', go, 'go'), key === 'new' ? ib2('✕', 'Bỏ', () => { RC.nw = null; delete RC.d.new; renderRecon(true); }) : null));
 }
 async function cnAct(a, p, msg) {
   const r = await online(async () => { const d = await api(a, p); applyPatch(d.patch); return d; });
@@ -913,26 +875,37 @@ async function cnAct(a, p, msg) {
 }
 function renderRecon(force) {
   const box = $('#recon'); if (!box || !S.D) return;
-  if (!force && RC.ed && box.contains(document.activeElement)) return;
+  if (!force && box.contains(document.activeElement) && /^(INPUT|SELECT)$/.test(document.activeElement.tagName)) return;
   const keep = box.scrollTop; clear(box);
-  const rows = reconRows(), inc = S.D.cn.filter(c => c.den_nguoi_id === me().id && c.trang_thai === 'cho_xac_nhan');
-  const need = rows.filter(r => r.need || r.first).length + inc.length;
-  box.append(el('div', { class: 'rh' },
-    el('button', { class: 'tg keep', type: 'button', onclick: () => { RC.open = !RC.open; LS.set('ctgd_rc_open', RC.open); renderRecon(true); } }, (RC.open ? '▾ ' : '▸ ') + 'Đối soát', el('span', { class: need ? 'bad' : 'good' }, need ? ' · ' + need + ' cần xem' : ' · khớp ✓')),
-    el('span', { id: 'st', class: 'st' }),
-    RC.open ? el('button', { class: 'chip fx keep', type: 'button', onclick: () => { RC.all = !RC.all; renderRecon(true); } }, RC.all ? 'Gọn' : 'Tất cả') : null));
-  if (RC.open) {
-    inc.forEach(c => {
-      const sel = el('select', { class: 'sel2 acc', 'aria-label': 'Nhận vào tài khoản' }, accOptions(myAccs().filter(a => a.tien_te === 'VND'), defAcc()));
-      box.append(el('div', { class: 'rr inc' }, el('div', { class: 'l' }, el('b', null, uname(c.tu_nguoi_id) + ' gửi ' + fmt(c.so_tien_kvnd) + 'k'), el('span', { class: 'k' }, ' ' + dmy(c.ngay) + (c.ghi_chu ? ' · ' + c.ghi_chu : ''))), sel,
-        el('button', { class: 'b go keep', type: 'button', onclick: () => cnAct('cn.confirm', { id: c.id, den_tai_khoan_id: sel.value }, 'Đã nhận ' + fmt(c.so_tien_kvnd) + 'k') }, 'Nhận'),
-        el('button', { class: 'b keep', type: 'button', 'aria-label': 'Từ chối', onclick: () => cnAct('cn.cancel', { id: c.id }, 'Đã từ chối') }, '✕')));
-    });
-    const show = rows.filter(r => r.first || r.need || RC.all || (RC.ed && RC.ed.id === r.a.id));
-    show.forEach(R => box.append(RC.ed && RC.ed.id === R.a.id ? reconEdit(R) : reconRowEl(R)));
-    if (!show.length && !inc.length) box.append(el('div', { class: 'rr none' }, myAccs().length ? 'Mọi tài khoản đã khớp với sổ.' : 'Chưa có tài khoản. Vào TK để tạo.'));
-  }
+  const L = ledger(), inc = S.D.cn.filter(c => c.den_nguoi_id === me().id && c.trang_thai === 'cho_xac_nhan');
+  const bad = L.rows.filter(r => r.diff).length, need = L.nones.length + L.props.length + bad + inc.length;
+  box.append(el('div', { class: 'rh' }, el('b', null, 'Chốt số dư'), el('span', { class: need ? 'cnt bad' : 'cnt good' }, need ? need + ' cần xem' : 'khớp ✓'), el('span', { id: 'st', class: 'st' }), el('span', { class: 'sp' }),
+    el('button', { class: 'chip fx keep', type: 'button', onclick: () => { RC.nw = RC.nw ? null : { acc: defAcc() }; renderRecon(true); } }, '+ Chốt'),
+    el('button', { class: 'chip keep', type: 'button', onclick: () => { RC.all = !RC.all; renderRecon(true); } }, RC.all ? 'Gọn' : 'Tất cả')));
+  box.append(el('div', { class: 'csh' }, el('span', null, 'Ngày'), el('span', null, 'Tài khoản'), el('span', { style: 'text-align:right' }, 'Số dư'), el('span', { style: 'text-align:right' }, 'Lệch'), el('span')));
+  if (!myAccs().length) { box.append(el('div', { class: 'rr none' }, 'Chưa có tài khoản. Vào TK để tạo.')); renderStatus(); return; }
+  if (RC.nw) box.append(draftRow(accById(RC.nw.acc) || accById(defAcc()), 'new', null));
+  inc.forEach(c => {
+    const sel = el('select', { class: 'sel2 acc', 'aria-label': 'Nhận vào tài khoản' }, accOptions(myAccs().filter(a => a.tien_te === 'VND'), defAcc()));
+    box.append(el('div', { class: 'rr inc' }, el('div', { class: 'l' }, el('b', null, uname(c.tu_nguoi_id) + ' gửi ' + fmt(c.so_tien_kvnd) + 'k'), el('span', { class: 'k' }, ' ' + dmy(c.ngay) + (c.ghi_chu ? ' · ' + c.ghi_chu : ''))), sel,
+      el('button', { class: 'b go keep', type: 'button', onclick: () => cnAct('cn.confirm', { id: c.id, den_tai_khoan_id: sel.value }, 'Đã nhận ' + fmt(c.so_tien_kvnd) + 'k') }, 'Nhận'),
+      el('button', { class: 'b keep', type: 'button', 'aria-label': 'Từ chối', onclick: () => cnAct('cn.cancel', { id: c.id }, 'Đã từ chối') }, '✕')));
+  });
+  L.nones.forEach(n => box.append(draftRow(n.a, n.a.id, null)));
+  L.props.forEach(p => box.append(draftRow(p.a, p.a.id, p)));
+  L.rows.filter(r => RC.all || r.last || r.diff).sort((x, y) => x.cp.ngay < y.cp.ngay ? 1 : x.cp.ngay > y.cp.ngay ? -1 : (x.cp.chot_luc < y.cp.chot_luc ? 1 : -1)).forEach(r => box.append(cpRow(r)));
   renderStatus(); box.scrollTop = keep;
+}
+function initSplit() {
+  const h = $('#split'), box = $('#recon'), tab = $('#t-ghi'); if (!h || !box) return;
+  let H = LS.get('ctgd_rh', 190), sy = 0, sh = 0, drag = false;
+  const apply = () => { const mx = Math.max(60, tab.clientHeight - 140); H = Math.min(Math.max(H, 30), mx); box.style.height = H + 'px'; };
+  initSplit.apply = apply; apply();
+  h.addEventListener('pointerdown', e => { drag = true; sy = e.clientY; sh = H; try { h.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault(); });
+  h.addEventListener('pointermove', e => { if (!drag) return; H = sh + (e.clientY - sy); apply(); });
+  const end = () => { if (drag) { drag = false; LS.set('ctgd_rh', Math.round(H)); } };
+  h.addEventListener('pointerup', end); h.addEventListener('pointercancel', end);
+  window.addEventListener('resize', apply);
 }
 
 
@@ -971,7 +944,7 @@ function renderBc() {
         el('span', { class: 'l', style: 'padding-left:0;font-weight:600' }, a.ten),
         el('span', { class: 'r', style: 'text-align:right;white-space:normal;line-height:1.5' }, parts.map(([u, e]) => el('div', null, uname(u.id) + ' ', el('b', { style: 'color:var(--ink)' }, a.tien_te === 'USD' ? fmt(e.nat) + '$' : fmt(e.nat))))))));
     });
-    if (!any) card.append(el('div', { class: 'empty', style: 'padding:14px' }, 'Chưa có số dư. Hãy nhập số dư ban đầu ở khung Đối soát (tab Ghi).'));
+    if (!any) card.append(el('div', { class: 'empty', style: 'padding:14px' }, 'Chưa có số dư. Hãy nhập số dư ban đầu ở bảng Chốt số dư (tab Ghi).'));
     pad.append(card);
   }
   const rows = viewGd().filter(t => t.trang_thai === 'ok' && t.ngay.slice(0, 7) === B.month && (B.who === 'all' || t.nguoi_id === me().id) && (B.adj || !t.la_dieu_chinh) && (t.loai === 'chi' || t.loai === 'thu'));
@@ -1206,7 +1179,7 @@ function renderTk(force, focusKey) {
   const leg = kind === 'tk'
     ? el('div', { class: 'leg' }, LOAI_TEN.map((t, i) => el('span', null, el('i', { style: 'background:var(--t' + i + ')' }), t)), el('span', null, 'Chạm tên để sửa · bấm nhãn màu để đổi loại'))
     : el('div', { class: 'leg' }, el('span', null, 'Chạm tên để sửa · chạm chấm màu để đổi màu'));
-  const ob = kind === 'tk' ? el('div', { class: 'warn', style: 'margin:0 10px 6px;padding:5px 9px;font-size:12px;display:flex;gap:8px;align-items:center' }, el('span', { style: 'flex:1' }, 'Số dư ban đầu của từng tài khoản: nhập ở khung Đối soát trên đầu tab Ghi (bấm Nhập cạnh tên tài khoản).'), el('button', { class: 'chip fx', onclick: () => setTab('ghi') }, 'Mở ›')) : null;
+  const ob = kind === 'tk' ? el('div', { class: 'warn', style: 'margin:0 10px 6px;padding:5px 9px;font-size:12px;display:flex;gap:8px;align-items:center' }, el('span', { style: 'flex:1' }, 'Số dư ban đầu của từng tài khoản: chốt ở bảng Chốt số dư trên đầu tab Ghi (nhập số dư rồi bấm ✓).'), el('button', { class: 'chip fx', onclick: () => setTab('ghi') }, 'Mở ›')) : null;
   box.append(el('div', { style: 'height:3px' }), ob, leg, renderTree(kind, loai), el('div', { class: 'note', style: 'padding:0 14px 16px' }, 'Kéo ⠿ để sắp xếp. → thụt vào làm dòng con, ← đưa ra. Mục đã có giao dịch chỉ ẩn được, không xóa.' + (kind === 'tk' ? ' Tên tài khoản dùng chung; số dư tính riêng theo người ghi.' : '')));
   box.scrollTop = keep;
   if (focusKey) { const i = focusKey === 'main' ? box.querySelector('.addin[data-k=main]') : box.querySelector('.blk[data-id="' + focusKey + '"] .addin'); if (i) i.focus(); }
@@ -1240,7 +1213,7 @@ function setTab(t) {
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
   if (t === 'bc') { renderBc(); loadBc(); }
   else if (t === 'tk') renderTk(true);
-  else renderAll(true);
+  else { renderAll(true); if (initSplit.apply) initSplit.apply(); }
 }
 function renderAll(soft) {
   if (!S.D) return;
@@ -1257,6 +1230,7 @@ function showAuth(msg) {
 }
 function showApp() {
   $('#nav').hidden = false; $('#t-load').classList.remove('on'); S.ready = true; setTab(S.tab);
+  if (!showApp.done) { showApp.done = true; initSplit(); }
 }
 
 async function init() {
@@ -1273,13 +1247,13 @@ async function init() {
   if (!S.key) { showAuth(); return; }
   if (!CFG.api) { showAuth('Chưa cấu hình địa chỉ máy chủ. Mở file config.js và dán địa chỉ Apps Script (.../exec).'); return; }
   const cache = LS.get('ctgd_boot', null);
-  if (cache && cache.me && cache.users && cache.dm && cache.dm.every(d => 'mau' in d || d.parent_id !== undefined) && cache.ver === '2.2') { cache.dung = cache.dung || { tk: [], dm: [] }; S.D = cache; S.ghi.month = cache.today.slice(0, 7); S.bc.month = S.ghi.month; showApp(); }
+  if (cache && cache.me && cache.users && cache.dm && cache.dm.every(d => 'mau' in d || d.parent_id !== undefined) && cache.ver === '2.3') { cache.dung = cache.dung || { tk: [], dm: [] }; S.D = cache; S.ghi.month = cache.today.slice(0, 7); S.bc.month = S.ghi.month; showApp(); }
   const ok = await reloadBoot(!!S.D);
   if (ok) { if (!S.ready) showApp(); flush(); }
   else if (!S.ready && S.auth) { clear($('#load')).append(el('h2', null, 'Không kết nối được'), el('div', null, 'Kiểm tra mạng rồi thử lại.'), el('button', { class: 'btn', onclick: () => location.reload() }, 'Thử lại')); }
   window.addEventListener('online', () => { S.offline = false; flush(); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden && S.ready) { flush().then(() => { if (!S.q.length && S.tab !== 'tk') reloadBoot(true); }); } });
-  setInterval(() => { if (!document.hidden && S.ready && !S.q.length && S.tab === 'ghi' && !S.ghi.edit && !S.ghi.draft && !RC.ed && !document.activeElement.closest('#recon')) reloadBoot(true); }, 60000);
+  setInterval(() => { if (!document.hidden && S.ready && !S.q.length && S.tab === 'ghi' && !S.ghi.edit && !S.ghi.draft && !document.activeElement.closest('#recon')) reloadBoot(true); }, 60000);
 }
 window.__app = { S, api, flush }; // phục vụ kiểm thử
 init();
